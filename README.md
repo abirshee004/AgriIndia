@@ -1,89 +1,60 @@
 # AgriIndia
 
-**An agriculture support project for Indian farmers**, bringing crop tools, market information and practical farming resources into one place.
+**Smart agriculture tools for Indian farmers — rebuilt as a full-stack web app.**
 
-[![Open AgriIndia on Streamlit](https://img.shields.io/badge/Live%20demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://agriindia.streamlit.app/) [![Project files](https://img.shields.io/badge/Project%20files-Google%20Drive-4285F4?logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1gNl2VGN-7098Ux2hZZct9VsMpq9Qv97N?usp=sharing)
+AgriIndia's latest version replaces the old Streamlit interface with a responsive website served by **FastAPI**. Its crop, plant-disease, and market-price features call the Python models through the API, while the browser provides a simpler interface for farmers.
 
-## About
+[![Project files and latest website bundle](https://img.shields.io/badge/Latest%20website%20%2B%20models-Google%20Drive-4285F4?logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1gNl2VGN-7098Ux2hZZct9VsMpq9Qv97N?usp=sharing)
 
-AgriIndia is a student-built smart agriculture project. It brings together an educational home page, crop model tools, a farming product store, agriculture articles, state crop information, and a Farmer Market Connect resource hub.
+> **Get the latest version:** Download and extract the AgriIndia project ZIP from the [Google Drive project folder](https://drive.google.com/drive/folders/1gNl2VGN-7098Ux2hZZct9VsMpq9Qv97N?usp=sharing). The ZIP includes the FastAPI app, website files, models, data, and Windows launcher. The older Streamlit source currently visible in this repository is the previous version; use the Drive bundle for the latest site.
 
-The public demo is hosted on Streamlit Community Cloud. Free apps may sleep after inactivity, so the first visit can take a little time to wake up.
+## What the new website includes
 
-## Project folder and guide
+- **Overview:** agriculture information, project introduction, and video.
+- **Crop advisor:** crop suggestions from soil and climate values using the saved ML model.
+- **Plant health:** leaf image classification using the CNN model.
+- **Weather:** current conditions and a seven-day forecast for Indian towns and cities.
+- **Market outlook:** price estimates from the saved model and project market dataset.
+- **Farm store:** farming products and shopping links.
+- **Agriculture journal:** agriculture stories and recent India headlines.
+- **Farming by state:** state crop and farming information.
+- **Farmer Market Connect:** selling guidance, market and government links, and a profit calculator.
+- **About and team:** project background and Abir's profile.
 
-The shared Google Drive folder contains the project ZIP and the startup/local-running guide:
+## Start on Windows
 
-**[Open the AgriIndia project files and guide](https://drive.google.com/drive/folders/1gNl2VGN-7098Ux2hZZct9VsMpq9Qv97N?usp=sharing)**
+1. Install **64-bit Python 3.10**.
+2. Extract the latest ZIP from the [Google Drive folder](https://drive.google.com/drive/folders/1gNl2VGN-7098Ux2hZZct9VsMpq9Qv97N?usp=sharing).
+3. Open the extracted project folder and double-click **`start.bat`**. On first run it creates a virtual environment and installs the Python packages.
+4. Open the URL printed in the terminal, usually `http://127.0.0.1:8765`.
 
-The ZIP is large, so the Drive folder is also the easiest place to access the complete project bundle and its model files.
+If port 8765 is already running AgriIndia, the launcher opens that site. If another app is using it, the launcher chooses another available port and prints the correct URL. Keep the terminal window open while using the site.
 
-## Features
+The first installation is large because TensorFlow and other ML packages are required. The models load when their feature is first used. The `/api/health` page reports whether expected model and dataset files are present; a prediction confirms whether a model is compatible with the installed libraries.
 
-- **Home:** project overview, agriculture video, and learning information.
-- **Crop models:** crop recommendation uses soil and climate inputs such as N, P, K, pH, rainfall, and temperature. Model pages depend on compatible model files and Python package versions.
-- **Farm Store:** farming tools with product details and shopping links.
-- **Agriculture Journal:** articles and information about farming, climate, and farmer resources.
-- **Farming by States:** visual state cards and representative crops.
-- **Farmer Market Connect:** selling guidance, official agriculture platforms, FPO and export resources, a profit calculator, videos, and helpline information.
+## API
 
-> **Version note:** The screenshots below show the public Streamlit demo. The expanded project archive and startup guide are linked above. Model loading can depend on the Python and ML-library versions used by the hosting environment.
+FastAPI serves both the website and API. Open `/docs` on the local site for the interactive API reference. Main endpoints include:
 
-## Website screenshots
+- `GET /api/health`
+- `POST /api/crop/recommend`
+- `POST /api/disease/detect`
+- `GET /api/weather?city=Kolkata`
+- `GET /api/news`
+- `GET /api/market/options`
+- `POST /api/market/predict`
 
-### Home and project overview
+## Technology
 
-<p align="center"><img src="https://github.com/user-attachments/assets/7117f45a-79f7-47fc-b1b4-1efa47e0a7ad" alt="AgriIndia home page with agriculture introduction and video" width="900"></p>
+Python 3.10 · FastAPI · Uvicorn · HTML · CSS · JavaScript · scikit-learn · LightGBM · XGBoost · TensorFlow/Keras · pandas · NumPy
 
-### Farm Store
+## Deployment
 
-<p align="center"><img src="https://github.com/user-attachments/assets/b96f2483-de49-478c-a624-ca196db42c93" alt="AgriIndia Farm Store product listing" width="900"></p>
-
-### Agriculture Journal
-
-<p align="center"><img src="https://github.com/user-attachments/assets/34324c38-2ff3-4b16-8768-20a9bc8a6e84" alt="AgriIndia agriculture journal articles" width="900"></p>
-
-### Farming by States
-
-<p align="center"><img src="https://github.com/user-attachments/assets/fe9efe23-4d90-447d-8c27-1da728e9a45b" alt="AgriIndia state farming cards" width="900"></p>
-
-### Farmer Market Connect
-
-<p align="center"><img src="https://github.com/user-attachments/assets/04ee717e-9d3e-4741-8bf4-c34ed6f0fde3" alt="AgriIndia Farmer Market Connect page" width="900"></p>
-
-## Run the Streamlit version locally
-
-1. Clone this repository and open its folder:
-
-   ```bash
-   git clone https://github.com/abirshee004/AgriIndia.git
-   cd AgriIndia
-   ```
-
-2. Install the dependencies:
-
-   ```bash
-   python -m pip install -r requirements.txt
-   ```
-
-3. Start the app:
-
-   ```bash
-   streamlit run app.py
-   ```
-
-4. Open the local address printed in the terminal, usually http://localhost:8501.
-
-Python 3.10 is recommended for the model files. If a model fails to load, check that the model artifacts and the scikit-learn/LightGBM versions match the versions used to train them.
-
-## Project details
-
-- **Name:** AgriIndia
-- **Domain:** Artificial intelligence and agriculture
-- **Project type:** Final-year academic project
-- **Institute:** B.P. Poddar Institute of Management and Technology, Kolkata, India
-- **Core stack:** Python, Streamlit, scikit-learn/LightGBM, pandas, NumPy, and Joblib
+The project includes a Dockerfile and a Google Cloud Run deployment script. The disease model and TensorFlow need more memory than many free hosts provide. Cloud Run can scale to zero and may fit within its free usage allowance, but requires a Google Cloud billing account; check current pricing before deployment.
 
 ## Notes
 
-AgriIndia provides decision-support information. Farmers should consider local conditions and consult qualified agricultural experts for crop-health or treatment decisions. Market prices and product listings can change; confirm details with the linked source before acting.
+- The full current project archive and local-running guide are in the [Google Drive folder](https://drive.google.com/drive/folders/1gNl2VGN-7098Ux2hZZct9VsMpq9Qv97N?usp=sharing). The model files are large, so the archive is used instead of GitHub for the complete bundle.
+- Model artifact compatibility depends on the Python and ML-library versions used when they were trained. If a prediction fails, check the model and package versions.
+- Weather uses Open-Meteo; live headlines use Google News RSS. These services require an internet connection.
+- AgriIndia provides decision-support information. Confirm treatments and crop-health decisions with a qualified local agricultural expert, and confirm current prices and programme details at their official sources.

@@ -15,7 +15,7 @@ The portable ZIP includes the FastAPI website, models, dataset, assets, and Wind
 1. Install **64-bit Python 3.10**.
 2. Download and extract **AgriIndia-Portable.zip**.
 3. Double-click **`start.bat`** in the extracted AgriIndia folder. On first run, it creates a virtual environment and installs the required packages. This is a large download because TensorFlow is included.
-4. Open the exact local URL printed in the terminal. It is usually http://127.0.0.1:8765. Keep the terminal open while you use the site.
+4. Open the exact local URL printed in the terminal. It is usually http://127.0.0.1:8766. Keep the terminal open while you use the site.
 
 Every downloader runs the app on their own computer. The 127.0.0.1 address is local to that computer and does not connect back to the author's computer. Weather and live news need an internet connection; crop, disease, and price model use also requires the packages to finish installing.
 

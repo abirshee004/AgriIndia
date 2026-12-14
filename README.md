@@ -1,186 +1,89 @@
-# 🌱 AgriIndia – Smart Agriculture Assistant 🇮🇳
+# AgriIndia
 
+**An agriculture support project for Indian farmers**, bringing crop tools, market information and practical farming resources into one place.
 
-<p align="center">
-  <img src="https://img.icons8.com/color/96/plant-under-sun.png" width="80"/>
-  <img src="https://img.icons8.com/color/96/artificial-intelligence.png" width="80"/>
-  <img src="https://img.icons8.com/color/96/india.png" width="80"/>
-</p>
+[![Open AgriIndia on Streamlit](https://img.shields.io/badge/Live%20demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://agriindia.streamlit.app/) [![Project files](https://img.shields.io/badge/Project%20files-Google%20Drive-4285F4?logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1gNl2VGN-7098Ux2hZZct9VsMpq9Qv97N?usp=sharing)
 
-AgriGuru is an **AI-powered smart agriculture assistant** designed to help **Indian farmers** make better farming decisions using **Machine Learning and Data Analytics**.
+## About
 
-The project currently focuses on **Crop Recommendation**, with future extensions for **Crop Disease Prediction, Weather Forecasting, Market Price Analysis**, and a **multilingual chatbot** for farmers.
+AgriIndia is a student-built smart agriculture project. It brings together an educational home page, crop model tools, a farming product store, agriculture articles, state crop information, and a Farmer Market Connect resource hub.
 
-## 🚀 Live Demo
+The public demo is hosted on Streamlit Community Cloud. Free apps may sleep after inactivity, so the first visit can take a little time to wake up.
 
-🔗 **Website:** [https://your-streamlit-app-url.streamlit.app](https://agriindia.streamlit.app/)
+## Project folder and guide
 
----
+The shared Google Drive folder contains the project ZIP and the startup/local-running guide:
 
-## 📌 Project Overview
+**[Open the AgriIndia project files and guide](https://drive.google.com/drive/folders/1gNl2VGN-7098Ux2hZZct9VsMpq9Qv97N?usp=sharing)**
 
-| Field | Details |
-|------|--------|
-| **Project Name** | AgriIndia – Smart Agriculture Assistant |
-| **Domain** | Artificial Intelligence & Agriculture |
-| **Project Type** | Final Year Academic Project |
-| **Developed For** | Indian Agriculture |
-| **Tech Stack** | Python, Machine Learning, Streamlit |
+The ZIP is large, so the Drive folder is also the easiest place to access the complete project bundle and its model files.
 
----
+## Features
 
-## 🎯 Objectives
+- **Home:** project overview, agriculture video, and learning information.
+- **Crop models:** crop recommendation uses soil and climate inputs such as N, P, K, pH, rainfall, and temperature. Model pages depend on compatible model files and Python package versions.
+- **Farm Store:** farming tools with product details and shopping links.
+- **Agriculture Journal:** articles and information about farming, climate, and farmer resources.
+- **Farming by States:** visual state cards and representative crops.
+- **Farmer Market Connect:** selling guidance, official agriculture platforms, FPO and export resources, a profit calculator, videos, and helpline information.
 
-- 🌱 Improve crop productivity using data-driven decisions  
-- 🧪 Help farmers select the most suitable crop based on soil & climate  
-- 👨‍🌾 Provide a simple, user-friendly interface (farmer-friendly UI)  
-- 🤖 Promote smart agriculture using AI  
-- 🚀 Build a scalable platform for future agriculture services  
+> **Version note:** The screenshots below show the public Streamlit demo. The expanded project archive and startup guide are linked above. Model loading can depend on the Python and ML-library versions used by the hosting environment.
 
----
+## Website screenshots
 
-## 🧠 Technologies Used
-- Python
-- Streamlit
-- Machine Learning (LightGBM)
-- Pandas, NumPy
-- Plotly, Matplotlib
-- Joblib
+### Home and project overview
 
-## ⚙️ Features Implemented
+<p align="center"><img src="https://github.com/user-attachments/assets/7117f45a-79f7-47fc-b1b4-1efa47e0a7ad" alt="AgriIndia home page with agriculture introduction and video" width="900"></p>
 
-### ✅ Crop Recommendation System (Working)
+### Farm Store
 
-#### 🔢 Inputs
-- Nitrogen (N)  
-- Phosphorus (P)  
-- Potassium (K)  
-- Soil pH  
-- Rainfall  
-- Temperature  
+<p align="center"><img src="https://github.com/user-attachments/assets/b96f2483-de49-478c-a624-ca196db42c93" alt="AgriIndia Farm Store product listing" width="900"></p>
 
-#### 📈 Outputs
-- 🌾 **Best Recommended Crop**
-- 🥇 **Top 3 Crop Suggestions** with confidence (%)
+### Agriculture Journal
 
----
+<p align="center"><img src="https://github.com/user-attachments/assets/34324c38-2ff3-4b16-8768-20a9bc8a6e84" alt="AgriIndia agriculture journal articles" width="900"></p>
 
-## 🚧 Under Development (UI Available)
+### Farming by States
 
-- 🦠 Crop Disease Prediction  
-- 🌦 Weather Forecasting  
-- 💰 Market Price Analysis  
-- 💬 Multilingual AI Chatbot for Farmers  
+<p align="center"><img src="https://github.com/user-attachments/assets/fe9efe23-4d90-447d-8c27-1da728e9a45b" alt="AgriIndia state farming cards" width="900"></p>
 
----
+### Farmer Market Connect
 
-## 🧠 Machine Learning Model
+<p align="center"><img src="https://github.com/user-attachments/assets/04ee717e-9d3e-4741-8bf4-c34ed6f0fde3" alt="AgriIndia Farmer Market Connect page" width="900"></p>
 
-- **Algorithm Used:** LightGBM Classifier  
-- **Training Data:** Agricultural soil & climate dataset  
-- **Output:** Crop label prediction  
+## Run the Streamlit version locally
 
-### 📦 Model Files
-- `crop_model.pkl` – Trained ML model  
-- `label_encoder.pkl` – Crop label encoder  
+1. Clone this repository and open its folder:
 
-Models are loaded using **Joblib** and integrated into the **Streamlit web app**.
+   ```bash
+   git clone https://github.com/abirshee004/AgriIndia.git
+   cd AgriIndia
+   ```
 
----
+2. Install the dependencies:
 
-## 📊 Dataset Information
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
 
-The dataset contains:
-- Soil nutrient values  
-- Climate conditions  
-- Corresponding crop labels  
+3. Start the app:
 
-🔗 **Dataset Download (Google Drive):**  
-👉 **(https://drive.google.com/file/d/1BIBSD_W6sVnX5G04a6VOUjss_FCOvGGZ/view?usp=sharing)**
+   ```bash
+   streamlit run app.py
+   ```
 
-> ⚠️ Note: Dataset is hosted externally due to GitHub size limitations.
+4. Open the local address printed in the terminal, usually http://localhost:8501.
 
----
+Python 3.10 is recommended for the model files. If a model fails to load, check that the model artifacts and the scikit-learn/LightGBM versions match the versions used to train them.
 
-## 🗂 Project Folder Structure
+## Project details
 
-```text
-AgriGuru/
-│
-├── app.py                     # Main Streamlit app
-├── requirements.txt           # Python dependencies
-├── README.md                  # Project documentation
-│
-├── pages/                     # Streamlit multi-pages
-│   ├── 1_🏠_Home.py
-│   ├── 2_🌾_Models.py
-│   ├── 3_🛒_Products.py
-│   ├── 4_📰_News.py
-│   ├── 5_ℹ️_About.py
-│
-├── assets/                    # Images & static files
-│   ├── team images
-│   ├── product images
-│   ├── logos
-│
-├── models/                    # Trained ML models
-│   ├── crop_model.pkl
-│   ├── label_encoder.pkl
+- **Name:** AgriIndia
+- **Domain:** Artificial intelligence and agriculture
+- **Project type:** Final-year academic project
+- **Institute:** B.P. Poddar Institute of Management and Technology, Kolkata, India
+- **Core stack:** Python, Streamlit, scikit-learn/LightGBM, pandas, NumPy, and Joblib
 
-```
+## Notes
 
-## 🚀 How to Run the Project Locally
-
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com/YOUR_USERNAME/AgriGuru.git
-cd AgriGuru
-```
-
-
-## OPEN CMD in your system, then copy paste this: 
-### 2️⃣ Install Dependencies
-```bash
-pip install -r requirements.txt
-```
-
-### 3️⃣ Run the Streamlit App
-```bash
-streamlit run app.py
-```
-
-## 👥 Team
-- **Team Leader:** ABIR SHEE
-- **Project Mentor:** SOUMI TAKDAR
-**Members**
-- Diptam Kundu
-- Amritash Banarjee
-- Kaushiki Mandal
-- Debanjan Gangully
-
-## 🏫 Institute
-B.P. Poddar Institute of Management and Technology  
-Kolkata, India
-
-# Batch (2022 - 2026), CSE
-
-## 🇮🇳 Made in India
-
-<p align="center">
-  <img src="https://upload.wikimedia.org/wikipedia/en/4/41/Flag_of_India.svg" width="120"/>
-</p>
-
-This project is developed as a **Final Year Academic Project** to support **Indian farmers**
-through **AI-driven smart agriculture solutions**.
-
-
-
-### 🔮 Future Enhancements
-
-- 🌦 Real-time weather API integration
-
-- 🦠 Image-based crop disease detection
-
-- 💰 Market price prediction using time-series analysis
-
-- 🎤 Voice-based chatbot in regional Indian languages 
+AgriIndia provides decision-support information. Farmers should consider local conditions and consult qualified agricultural experts for crop-health or treatment decisions. Market prices and product listings can change; confirm details with the linked source before acting.

@@ -28,7 +28,14 @@ AgriIndia's latest version replaces the old Streamlit interface with a responsiv
 3. Open the extracted project folder and double-click **`start.bat`**. On first run it creates a virtual environment and installs the Python packages.
 4. Open the URL printed in the terminal, usually `http://127.0.0.1:8765`.
 
-**Port error workaround:** If port 8765 is occupied, open http://127.0.0.1:8765 and use the AgriIndia site already running there. To restart the server, go to its original terminal window, press **Ctrl+C**, then run start.bat again. If another app owns 8765, run .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8766 from the project folder, then open http://127.0.0.1:8766. Keep the server terminal open while using the site.
+**Port error workaround:** If port 8765 is occupied, open http://127.0.0.1:8765 and use the AgriIndia site already running there. To restart it, go to that server’s original terminal, press **Ctrl+C**, then run start.bat again. If another app owns 8765, activate the project environment and launch on 8766:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8766
+```
+
+Then open http://127.0.0.1:8766. Keep the server terminal open while using the site.
 
 The first installation is large because TensorFlow and other ML packages are required. The models load when their feature is first used. The `/api/health` page reports whether expected model and dataset files are present; a prediction confirms whether a model is compatible with the installed libraries.
 
@@ -43,6 +50,10 @@ FastAPI serves both the website and API. Open `/docs` on the local site for the 
 - `GET /api/news`
 - `GET /api/market/options`
 - `POST /api/market/predict`
+
+## Screenshots
+
+Screenshots in the previous README showed the old Streamlit interface, so they are not presented as previews of this version. The current FastAPI site runs locally; a screenshot gallery can be added when a shareable preview is available.
 
 ## Technology
 

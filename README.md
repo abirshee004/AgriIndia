@@ -28,7 +28,7 @@ AgriIndia's latest version replaces the old Streamlit interface with a responsiv
 3. Open the extracted project folder and double-click **`start.bat`**. On first run it creates a virtual environment and installs the Python packages.
 4. Open the URL printed in the terminal, usually `http://127.0.0.1:8765`.
 
-If port 8765 is already running AgriIndia, the launcher opens that site. If another app is using it, the launcher chooses another available port and prints the correct URL. Keep the terminal window open while using the site.
+**Port error workaround:** If port 8765 is occupied, open http://127.0.0.1:8765 and use the AgriIndia site already running there. To restart the server, go to its original terminal window, press **Ctrl+C**, then run start.bat again. If another app owns 8765, run .\.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8766 from the project folder, then open http://127.0.0.1:8766. Keep the server terminal open while using the site.
 
 The first installation is large because TensorFlow and other ML packages are required. The models load when their feature is first used. The `/api/health` page reports whether expected model and dataset files are present; a prediction confirms whether a model is compatible with the installed libraries.
 
